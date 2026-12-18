@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mission Terrace street safety briefing</title>
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@600;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121416);--ink:light-dark(#17191b,#eceef0);--mute:light-dark(#596068,#a3a9b0);--line:light-dark(#dde0e3,#2c3035);--panel:light-dark(#f2f3f4,#1b1e21);--road:#24272b;--paint:#f5c518;--stop:#d7261e;--done:#1d8048;--ask:#2f63c9;--amber:light-dark(#8a6500,#f5c518)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Overpass,Inter,sans-serif;line-height:1.08;margin:0 0 .4em}
+h2{font-size:clamp(28px,4vw,40px)}h3{font-size:20px}
+p{max-width:70ch;margin:0 0 .8em}a{color:inherit}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.mute{color:var(--mute)}
+.chip{display:inline-block;font-size:13px;font-weight:600;line-height:1.5;padding:0 7px;border-radius:4px;white-space:nowrap;border:1.5px solid currentColor}
+.c-ask{color:var(--ask)}.c-kept{background:var(--done);border-color:var(--done);color:#fff}.c-part{color:var(--amber)}.c-broken{background:var(--stop);border-color:var(--stop);color:#fff}.c-pending{color:var(--mute);border-style:dashed}.c-declined{background:var(--ink);border-color:var(--ink);color:var(--bg)}.c-deferred{color:var(--amber);border-style:dashed}.c-noreply{color:var(--mute)}.c-setback{color:var(--stop)}.c-done{background:var(--done);border-color:var(--done);color:#fff}.c-crash{background:var(--stop);border-color:var(--stop);color:#fff}.c-info{color:var(--mute);border-color:var(--line)}.c-data{background:#fff;border-color:#fff;color:var(--stop)}.c-nb{color:#fff;border-color:#fff}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.drivecta{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:26px;padding:16px 20px;border-radius:10px;background:var(--paint);color:#1d2024;text-decoration:none;font-size:15px}
+.drivecta b{display:block;font:800 20px Overpass,sans-serif}
+.drivecta .go{flex:0 0 auto;font:800 16px Overpass,sans-serif;background:#1d2024;color:var(--paint);padding:10px 16px;border-radius:22px}
+.drivecta:hover{filter:brightness(1.05)}.drivecta:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@media(max-width:600px){.drivecta{flex-direction:column;align-items:flex-start}}
+</style>
+<meta property="og:title" content="Two intersections over 9 years: Bosworth &amp; I‑280 and Cayuga &amp; Tingley">
+<meta property="og:description" content="Neighbors document danger; the city says “no pattern” or “later.” A timeline of promises, asks and crashes.">
+<meta property="og:image" content="https://aaronhoff.github.io/mission-terrace-street-safety/media/2026-12-bosworth-bike-view.jpg">
+</head>
+<body>
+
+<style>
+#hero{background:var(--road);color:#eef0f2;position:relative}
+#hero::after{content:"";position:absolute;inset:auto 0 0 0;height:14px;background:repeating-linear-gradient(90deg,var(--paint) 0 46px,transparent 46px 80px)}
+#hero h1{font-size:clamp(30px,4.2vw,46px);color:#fff;max-width:24ch}
+#hero .meta{font-size:14px;color:#aeb3b8;margin-bottom:14px}
+.three{list-style:none;padding:0;margin:22px 0 0;display:grid;grid-template-columns:1fr;gap:12px;max-width:100ch}
+.three li{padding:10px 0 10px 16px;border-left:4px solid var(--paint);margin:0;background:#2c3035;border-radius:0 6px 6px 0;padding-right:12px}
+.three b{color:#fff}
+.strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:26px}
+@media(max-width:820px){.strip{grid-template-columns:1fr}}
+.strip figure{margin:0}
+.tile{display:block;width:100%;aspect-ratio:16/10;border-radius:8px;background:#000;object-fit:cover}
+.crashvid{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:#b3261e;color:#fff;text-decoration:none;text-align:center;padding:12px}
+.crashvid b{font:800 20px Overpass,sans-serif}.crashvid span:last-child{font-size:14px;opacity:.9}
+.crashvid .play{width:64px;height:64px;border-radius:50%;background:#fff;color:#b3261e;display:grid;place-items:center;font-size:24px;padding-left:4px}
+.crashvid:hover{filter:brightness(1.08)}.crashvid:focus-visible{outline:3px solid var(--paint);outline-offset:3px}
+#hero figcaption{font-size:14px;color:#c4c9ce;margin-top:8px}
+#hero figcaption b{color:#fff}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;background:#3a3e43;margin-top:26px}
+@media(max-width:700px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.figs div{background:var(--road);padding:12px 14px}
+.figs b{display:block;font:800 clamp(26px,3.4vw,40px)/1 Overpass,sans-serif;color:var(--paint)}
+.figs .r b{color:#ff6a5f}
+.figs span{font-size:14px;color:#c9cdd1}
+</style>
+<header id="hero" class="band">
+<div class="wrap">
+<p class="meta">Prepared December 18, 2026</p>
+<h1>Two intersections over 9 years: neighbors document danger, the city says “no pattern” or “later”</h1>
+<ul class="three">
+<li><b>Since 2017:</b> Documented neighborhood advocacy for the Bosworth &amp; I‑280 on‑ramp crosswalk by Glen Park BART began in 2017. That year the Glen Park Association pressed SFMTA, and SFMTA’s consultant drew five fixes. None were built. At a second site, Cayuga &amp; Tingley on the Cayuga Slow Street, neighbors were advocating for help months prior to multiple collisions in the last 10 weeks.</li>
+<li><b>What the city did:</b> It made specific promises, then dropped them or pushed them into the next project. Its stated reason: official records show “no pattern of collisions.” Yet the city’s own injury data lists 3 injury crashes at Cayuga &amp; Tingley, 2 of them pedestrians in the crosswalk. It lists 12 at the on‑ramp and Arlington since Dec 2022, 4 of them pedestrians in the crosswalk.</li>
+</ul>
+<div class="strip">
+<figure>
+<a class="tile crashvid" href="https://drive.google.com/file/d/1z4TzolHEsq6i6uWrvDUN1KXI0I0fan2v/view" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><b>Watch: cyclist Nile Nash hit</b><span>Opens in Google Drive</span></a>
+<figcaption><b>Cayuga &amp; Tingley, Oct 19, 2026.</b> A driver runs the stop sign and hits a cyclist. Home‑camera video.</figcaption>
+</figure>
+<figure>
+<video class="tile" controls preload="metadata" playsinline poster="media/2026-12-15-poster.jpg" src="media/2026-12-15-tingley-speeding.mp4"></video>
+<figcaption>Example of typical intersection behavior at Cayuga &amp; Tingley. Note Drivers speed through the stop at 0:08 and 0:43.</figcaption>
+</figure>
+<figure>
+<a href="media/2026-12-bosworth-bike-view.jpg" class="lb"><img class="tile" src="media/2026-12-bosworth-bike-view.jpg" alt="Looking across Bosworth from the bike box at Arlington toward the I-280 on-ramp, with cars turning onto the freeway"></a>
+<figcaption>The view from a bike at Bosworth &amp; Arlington, looking toward the I‑280 on‑ramp.</figcaption>
+</figure>
+</div>
+<a class="drivecta" href="https://drive.google.com/drive/folders/1Xx9slH65EneaD07d7UtiUFRpCC0Ncst6" target="_blank" rel="noopener"><span><b>Full evidence folder on Google Drive</b>Every email thread, letter, plan, photo and video behind this briefing, organized by intersection.</span><span class="go" aria-hidden="true">Open ↗</span></a>
+<div class="figs">
+<div><b>9 years</b><span>of documented advocacy for the I‑280 on‑ramp, since 2017; none of the 2017 fixes built</span></div>
+<div><b id="fB">—</b><span>Bosworth promises kept in full</span></div>
+<div><b id="fC">—</b><span>Cayuga promises kept in full; none for Tingley</span></div>
+<div class="r"><b>12</b><span>injury crashes at the on‑ramp and Arlington since Dec 2022, in the city’s own data</span></div>
+</div>
+</div>
+</header>
+
+<style>
+nav.scroll{display:flex;gap:6px;overflow-x:auto;padding:10px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--bg)}
+nav a{flex:none;text-decoration:none;font-size:14px;font-weight:600;padding:10px 12px;border-radius:6px;background:var(--panel)}
+nav a:focus-visible{outline:3px solid var(--paint)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+</style>
+<nav class="scroll" aria-label="Sections"><a href="#board">Timeline</a><a href="#bosworth">Case 1: Bosworth</a><a href="#tingley">Case 2: Tingley</a><a href="#people">People</a><a href="https://drive.google.com/drive/folders/1Xx9slH65EneaD07d7UtiUFRpCC0Ncst6" target="_blank" rel="noopener">Evidence folder ↗</a></nav>
+
+<style>
+.legend{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;font-size:14px;margin:12px 0 4px}
+.legend span.lbl{color:var(--mute)}
+.filters{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0}
+.filters button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 14px;border-radius:22px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--road);color:#fff;border-color:var(--road)}
+.filters button:focus-visible{outline:3px solid var(--paint)}
+.heads{display:grid;grid-template-columns:minmax(0,1fr) 92px minmax(0,1fr);gap:0 14px;position:sticky;top:0;z-index:3;background:var(--bg);padding:8px 0;border-bottom:2px solid var(--road)}
+@media(min-width:900px){.heads{top:62px}}
+.heads b{font:800 17px Overpass,sans-serif}
+.heads b:last-child{text-align:start}
+.board{position:relative}
+.yr{font:800 22px Overpass,sans-serif;text-align:center;margin:26px 0 8px;color:var(--mute)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 92px minmax(0,1fr);gap:0 14px;align-items:start;margin-bottom:10px}
+.row time{grid-column:2;text-align:center;font-size:13px;font-weight:600;color:var(--mute);padding-top:12px;position:relative}
+.row .card{grid-row:1}
+.row.B .card{grid-column:1}.row.C .card{grid-column:3}
+.card{background:var(--panel);border-radius:8px;padding:12px 14px}
+.card.ask{background:transparent;border:1.5px solid var(--ask)}
+.card h4{margin:6px 0 4px;font:700 17px/1.25 Overpass,sans-serif}
+.card p{margin:0;font-size:15px}
+.card .chips{display:flex;flex-wrap:wrap;gap:5px}
+.thumbs{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:10px}
+.thumbs a{flex:none;scroll-snap-align:start}
+.thumbs img{height:130px;width:auto;max-width:260px;border-radius:6px;display:block;object-fit:cover;background:#ccc}
+.thumbs figcaption{font-size:13px;color:var(--mute);max-width:230px}
+.card.crash{background:var(--stop);color:#fff}.card.crash h4{color:#fff}
+.row.X{grid-template-columns:1fr}
+.row.X .card{grid-column:1;background:var(--stop);color:#fff}
+.row.X .card .chip{border-color:#fff;color:#fff;background:transparent}
+.row.X time{display:none}
+.row.X .where{font-weight:600}
+.era{grid-template-columns:1fr}
+.era .card{background:transparent;border:1.5px dashed var(--line)}
+@media(max-width:760px){.heads{display:none}.row,.row.C,.row.B{grid-template-columns:1fr}.row .card,.row.C .card,.row.B .card{grid-column:1;grid-row:2}.row time{grid-column:1;grid-row:1;text-align:start;padding:0 0 4px}.row.X time{display:block}}
+
+.board{position:relative;padding-bottom:10px}
+.board::before{content:"";position:absolute;top:0;bottom:0;left:calc(50% - 2px);width:4px;background:repeating-linear-gradient(180deg,var(--paint) 0 18px,transparent 18px 30px);opacity:.85}
+.yr{position:relative;display:flex;flex-direction:column;align-items:center;margin:30px 0 14px;text-align:center;color:var(--ink)}
+.yr b{display:inline-block;font:800 26px/1 Overpass,sans-serif;background:var(--road);color:var(--paint);padding:8px 16px;border-radius:24px;position:relative}
+.yr span{font-size:13px;color:var(--mute);background:var(--bg);padding:2px 8px;margin-top:4px;position:relative}
+.gap{position:relative;text-align:center;margin:18px auto;padding:22px 0;font:800 18px Overpass,sans-serif;color:var(--mute)}
+.gap::before{content:"";position:absolute;left:calc(50% - 14px);width:28px;top:0;bottom:0;background:repeating-linear-gradient(135deg,var(--bg) 0 5px,var(--line) 5px 10px);z-index:0}
+.gap br+span,.gap span{font:400 14px Inter,sans-serif}
+.gap{z-index:1}.gap>*{position:relative}
+.row time{background:var(--bg);border-radius:4px;padding-inline:2px}
+#curY{position:sticky;top:120px;z-index:4;height:0;pointer-events:none}
+#curY b{position:absolute;left:calc(-1 * max(5vw,16px) + 4px);font:800 15px Overpass,sans-serif;background:var(--paint);color:#17191b;padding:4px 8px;border-radius:0 14px 14px 0;transition:opacity .2s}
+@media(max-width:760px){
+ .board{padding-left:46px}
+ .board::before{left:16px}
+ .yr{align-items:flex-start;margin-left:-46px}
+ .yr b{font-size:20px;padding:6px 12px}
+ .yr span{margin-left:4px}
+ .gap{text-align:left;padding-left:0;margin-left:-46px;padding:18px 0 18px 46px}
+ .gap::before{left:4px}
+ #curY{top:12px}
+ #curY b{left:-14px}
+}
+.site{display:none;font-size:13px;font-weight:600;color:var(--mute);margin-bottom:2px}
+@media(max-width:760px){.site{display:block}}
+.card .ev{margin-top:8px;font-size:14px;color:var(--mute)}.card .ev a{color:inherit}.card.crash .ev{color:#ffe3e0}
+.docs li:target{background:light-dark(#fff6cc,#3a3310);outline:3px solid var(--paint)}.docs li{scroll-margin-top:90px}
+.evd h3{margin-top:28px}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-top:12px}
+.gal figure{margin:0;background:var(--bg);border:1px solid var(--line);border-radius:8px;overflow:hidden;scroll-margin-top:80px}
+.gal figure:target{outline:3px solid var(--paint)}
+.gal img{width:100%;height:200px;object-fit:cover;display:block;background:#ddd}
+.gal img.tall{object-fit:contain;background:#2a2d31}
+.gal figcaption{padding:10px 12px 12px;font-size:14px}
+.gal figcaption b{display:block;font-size:14px;color:var(--ink);font-weight:600}
+.gal figcaption span{display:block;font-size:12.5px;color:var(--mute);margin-top:2px}
+.gal .vid{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;height:200px;background:#b3261e;color:#fff;text-decoration:none;text-align:center;font:800 17px Overpass,sans-serif}
+.gal .vid.alt{background:#2a2d31}
+.gal .vid i{font-style:normal;width:52px;height:52px;border-radius:50%;background:#fff;color:#b3261e;display:grid;place-items:center;font-size:20px;padding-left:3px}
+.gal .vid.alt i{color:#2a2d31}
+@media(max-width:600px){.gal .vid{height:130px;font-size:14px}}
+@media(max-width:600px){.gal{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.gal img{height:130px}.gal figcaption{padding:8px;font-size:13px}}
+.docs{list-style:none;padding:0;margin:10px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:0 28px}
+.docs li{padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}
+.docs .where{display:block;font-size:13px;color:var(--mute)}
+.hide{display:none!important}
+</style>
+<section id="board" class="band">
+<div class="wrap">
+<h2>Timeline: Bosworth &amp; I‑280 on the left, Cayuga &amp; Tingley on the right</h2>
+
+<div class="heads" aria-hidden="true"><b>Bosworth &amp; I‑280</b><span></span><b>Cayuga &amp; Tingley</b></div>
+<div id="curY" aria-hidden="true"><b></b></div><div class="board" id="tl"></div>
+</div>
+</section>
+
+<style>
+.case{border-top:14px solid var(--paint)}
+.cg{display:block;margin-top:18px}
+.cg>div+div{margin-top:30px}
+.case h3{font:800 22px Overpass,sans-serif;margin:0 0 8px}
+.case>.wrap>p{max-width:75ch}
+.bar{display:flex;height:22px;border-radius:4px;overflow:hidden;margin:6px 0 4px}
+.bar i{display:block}
+.pl{list-style:none;padding:0;margin:14px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.pl li{background:var(--bg);border:1px solid var(--line);border-left:5px solid var(--sc,#999);border-radius:6px;padding:12px 14px;font-size:15px;display:flex;flex-direction:column;gap:4px}
+.pl .top{display:flex;align-items:center;gap:8px}
+.pl .id{font:800 15px Overpass,sans-serif}
+.pl b{font-weight:600;line-height:1.35}
+.pl .who{font-size:13px;color:var(--mute)}
+.pl .out{font-size:14px}
+.grp{margin-top:12px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start}
+@media(max-width:900px){.grp{grid-template-columns:1fr}}
+.grp>div{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:14px 16px}
+.grp h4{margin:0 0 10px;font:700 16px Overpass,sans-serif;display:flex;gap:8px;align-items:center}
+.grp ul{margin:0;padding:0;list-style:none;font-size:14.5px}
+.grp li{padding:8px 0;border-top:1px solid var(--line)}
+.grp li:first-child{border-top:0;padding-top:0}
+.grp li b{display:block;font-weight:600}
+.grp .mute{display:block;font-size:13px}
+.grp .why{display:block;color:var(--ink);font-size:13.5px;margin-top:2px}
+</style>
+<section id="bosworth" class="band case">
+<div class="wrap">
+<h2>Case 1: Bosworth Street at the I‑280 on‑ramp (The “Yikes Box”)</h2>
+<p>Drivers turning from Bosworth onto the I‑280 on‑ramp cut across a crosswalk with no signal. It is the main walking route from Mission Terrace and the Excelsior to Glen Park BART and Glen Park Elementary. Cyclists heading for Arlington have it no better: they wait in a green bike box, the “Yikes Box,” facing the same turning freeway traffic. Parents and the SF Bicycle Coalition have asked SFMTA for a bike turn signal there since 2022.</p>
+<p>SFMTA drew five fixes in 2017 and built none. In June 2025 it promised three specific fixes and delivered none of those either. All of the work is now folded into the Bosworth/Monterey Quick‑Build, which has a November 2026 concept drawing and an open house set for early 2027, but no installation date.</p>
+<div class="cg">
+<div><h3>Promise scorecard</h3><div id="sB"></div></div>
+<div><h3>Asks that went nowhere</h3><div class="grp" id="aB"></div></div>
+</div>
+<div class="evd"><h3>Evidence: photos and plans</h3><div class="gal" id="gB"></div><p class="drive">Emails, records and the full media archive: <a href="https://drive.google.com/drive/folders/1Xx9slH65EneaD07d7UtiUFRpCC0Ncst6" target="_blank" rel="noopener">evidence folder on Google Drive</a></p></div>
+</div>
+</section>
+
+<section id="tingley" class="band case" style="background:var(--panel)">
+<div class="wrap">
+<h2>Case 2: Cayuga Avenue &amp; Tingley Street</h2>
+<p>The city's longest Slow Street, 1.7 miles from Rousseau to Naglee, was approved in 2022–23 and built in stages. Other cross streets got posts, crosswalks and safety zones; Tingley got none. After a driver ran the stop and hit a cyclist there, SFMTA cited the collision record as showing “no pattern.” That same record lists pedestrians hit in the Tingley crosswalk in 2012 (two people) and 2019, plus the 2026 cyclist. Tingley has been referred to a traffic‑calming program that doesn't start until 2027.</p>
+<div class="cg">
+<div><h3>Promise scorecard</h3><div id="sC"></div></div>
+<div><h3>Asks that went nowhere</h3><div class="grp" id="aC"></div></div>
+</div>
+<div class="evd"><h3>Evidence: video and photos</h3><div class="gal" id="gC"></div><p class="drive">Emails, records and the full media archive: <a href="https://drive.google.com/drive/folders/1Xx9slH65EneaD07d7UtiUFRpCC0Ncst6" target="_blank" rel="noopener">evidence folder on Google Drive</a></p></div>
+</div>
+</section>
+
+<style>
+.ppl{width:100%;border-collapse:collapse;margin-top:10px;font-size:15px}
+.ppl th,.ppl td{text-align:left;vertical-align:top;padding:10px 12px 10px 0;border-bottom:1px solid var(--line)}
+.ppl thead th{font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--mute);border-bottom:2px solid var(--ink)}
+.ppl tbody th{width:32%;font-weight:600}
+.drive{margin-top:14px;font-size:15px}
+@media(max-width:600px){.ppl tbody th{width:40%}}
+</style>
+<section id="people" class="band">
+<div class="wrap">
+<h2>People who can go on record</h2>
+<table class="ppl"><thead><tr><th scope="col">Who</th><th scope="col">Why they matter</th></tr></thead><tbody>
+<tr><th scope="row">Aaron Hoffmeyer</th><td>Cayuga resident. Had the on‑ramp near‑miss with his family in Mar 2025 and has home‑camera footage.</td></tr>
+<tr><th scope="row">Aaron Eske</th><td>On the Glen Park Association Transportation Committee and holds the 2017 plans.</td></tr>
+<tr><th scope="row">Amara Larpthaveesarp, Rocio Cantarero Sierra, Kim Hayashi, Michaela Parnell, Greg Dale, Sarah Donner, Susan Yi, Kulia Fabela, Alyssa Cheung, Rosie Baquier, Didier Baquier, Jess MacQueen</th><td>Parents with daily near‑misses on school, bike and bus routes at both sites.</td></tr>
+<tr><th scope="row">Nile Nash</th><td>Cyclist hit at Tingley on Oct 19, 2026. Has asked why crosswalks, a raised intersection or posts were never installed.</td></tr>
+<tr><th scope="row">Sarah Fine</th><td>Mission Terrace parent who has asked for a safe bike crossing at Arlington & Bosworth since Sep 2022, joined by 25+ local mothers.</td></tr>
+<tr><th scope="row">Kate Levitt</th><td>Asked Supervisor Safai for a Cayuga Slow Street starting in July 2020. Ran the 2022 survey and the 76‑signature letter; core Slowyuga organizer.</td></tr>
+<tr><th scope="row">William Nugent</th><td>Tingley resident who sent SFMTA detailed traffic observations in Apr 2025 and Dec 2026.</td></tr>
+<tr><th scope="row">Bonnie Nugent</th><td>Tingley neighbor who wrote three supervisors in Feb 2025. She hosted the Chen staff visit where the only car to stop was a Waymo.</td></tr>
+<tr><th scope="row">Paul Hagen &amp; Sheila Chung Hagen</th><td>Friends of Slowyuga. Asked for crosswalks at every major Cayuga intersection in Jan 2025.</td></tr>
+<tr><th scope="row">Claire Amable &amp; Krissa Cavouras, SF Bicycle Coalition</th><td>Have pressed SFMTA since 2024 for a bike turn signal at Arlington &amp; Bosworth, the “Yikes Box,” following up in Nov 2025. Engaged on the Oct 2026 Cayuga crash.</td></tr>
+<tr><th scope="row">David Hooper, NMTIA</th><td>New Mission Terrace Improvement Association. Engaged on both sites and circulating neighbor accounts.</td></tr>
+</tbody></table>
+</div>
+</section>
+
+
+<script>
+{
+// Promises: id, site, what, who/when, status (kept|part|broken|pending), outcome
+const P=[["B1", "B", "Five design concepts and a public open house", "SFMTA / Kittelson, Jul–Sep 2017", "broken", "Abandoned. Resurfaced by the Glen Park Association in Nov 2026."], ["B2", "B", "Traffic study, with results shared", "Chadwick Lee, Feb 24, 2023", "broken", "No results ever shared."], ["B3", "B", "Safety assessment, with updates to the group", "Lee, Mar 2025", "broken", "Never shared; replaced by later promises."], ["B4", "B", "Repaint the crosswalk (311)", "Lee / Paint Shop, Apr 4, 2025", "kept", "Repainted about May 5, 2025."], ["B5", "B", "Restripe after repaving", "City Traffic Engineer Ricardo Olea, Apr 30, 2025", "part", "Sept 2025 repaving stripped the posts and paint. They went back as before in Dec 2025."], ["B6", "B", "Flashing beacon (RRFB) “could be feasible,” funding being queued", "SFMTA via Glen Park Association, May 16, 2025", "broken", "Not installed."], ["B7", "B", "Sturdier delineator posts after repaving", "Lee, Jun 30, 2025", "broken", "The same flimsy type was reinstalled."], ["B8", "B", "An additional warning sign", "Lee, Jun 30, 2025", "broken", "None added."], ["B9", "B", "Beacon review, with updates to the group", "Lee, Jun 30, 2025", "broken", "No update for 9 months, then moved to the Quick‑Build."], ["B10", "B", "Beacon and a possible crosswalk in the Quick‑Build", "Mark Dreger, Apr 15, 2026", "pending", "Concept drawn Nov 2026; open house Jan–Feb 2027; no install date."], ["B11", "B", "Caltrans Traffic Operations review of a signal or signage at the ramp, with notice of the decision", "Caltrans, Jan 21, 2024 (again Jul 18, 2025)", "broken", "No determination sent in nearly three years."], ["B12", "B", "Glen Park improvements implemented by “late 2025”", "Safai's office relaying SFMTA, Sep 20, 2024", "broken", "Nothing built in 2025; folded into the Quick‑Build."], ["C1", "C", "2023 design: posts at five cross streets, crosswalks at four, Geneva diverter, speed cushions", "City Traffic Engineer, Mar 2023", "part", "Most planned items were in by early 2026, after neighbors' audits flagged gaps. Nothing at Tingley."], ["C2", "C", "Raised intersection at Tingley", "SFMTA, early design", "broken", "Dropped. SFMTA said it would not improve stop compliance."], ["C3", "C", "Purple signs at key intersections; speed cushions “this year”", "Mark Dreger, Jan 11, 2024; Safai's office, Sep 20, 2024", "broken", "Signs were already up; no speed cushions were added."], ["C4", "C", "Slow Street speeds at the 15 mph program goal", "Slow Streets program, 2024–25 evaluation", "broken", "Traffic volumes met targets; speeds did not."], ["C5", "C", "First phase “later this year”: signs, daylighting, Theresa safety zones, concrete Geneva diverter", "SFMTA project team, Jul 16, 2026", "broken", "Not installed as of Dec 9, 2026."], ["C6", "C", "Raised crosswalks at Oneida and Lyell", "Engineering hearing, Jun 12, 2026", "pending", "Lyell timing “remains to be determined.”"], ["C7", "C", "Continental crosswalks at Tingley: “will look to see if it is viable”", "SFMTA via Supervisor Chen, Nov 2026", "pending", "Waiting on colleagues, “could take some time.”"], ["C8", "C", "Proactive traffic calming for Tingley", "Casey Hildreth, Dec 9, 2026", "pending", "Program not operating until 2027."], ["C9", "C", "Daylighting at Tingley", "Slow Street build, 2024–25", "kept", "Done. The city cites it as a reason nothing more is needed."], ["C10", "C", "More field observations at Tingley and an update to neighbors “before the end of winter”; bigger changes tied to the 2028 Alemany signal", "Casey Hildreth, Dec 15, 2026", "pending", "Due by about March 2027."]];
+const PS={kept:"Kept",part:"Partly kept",broken:"Broken",pending:"Pending"};
+const pmap=Object.fromEntries(P.map(p=>[p[0],p]));
+
+// Timeline: [date, precision(d|m|y|r:label), site C|B|X(crash, with site in text), kind(city|ask|era), headline, detail, chips(array of [class,text] or promise ids), media[[file,caption]]]
+const T=[
+["2016-12-31", "r:2005–2016", "B", "crash", "Before 2017: 8 injury crashes, 9 people hurt", "City data for the on‑ramp and Arlington: pedestrians hit in the on‑ramp crosswalk in 2005 and 2013, plus six vehicle crashes at Arlington (2007–2015), one with a severe injury.", [["data", "City data"]], [], ["dsall"]],
+["2016-12-30", "r:2005–2016", "C", "crash", "Before 2017: 2 pedestrians hurt in the crosswalk", "City data: Jan 4, 2012, a driver hits two people crossing Cayuga at Tingley in the crosswalk.", [["data", "City data"]], [], ["dsall"]],
+["2019-12-15", "d", "C", "crash", "Pedestrian hit in the Tingley crosswalk", "8 PM.", [["data", "City data"]], [], ["ds:215581"]],
+["2022-12-29", "d", "B", "crash", "Pedestrian hit in the on‑ramp crosswalk", "7:45 PM.", [["data", "City data"]], [], ["ds:153654"]],
+["2023-01-31", "d", "B", "crash", "Pedestrian hit in the on‑ramp crosswalk", "8:35 AM, school drop‑off hour. Visible injury.", [["data", "City data"]], [], ["ds:202636"]],
+["2023-02-14", "d", "B", "crash", "Head‑on crash at Bosworth & Arlington", "Visible injury.", [["data", "City data"]], [], ["ds:202688"]],
+["2023-05-24", "d", "B", "crash", "Cyclist hit at Bosworth & Arlington", "Broadside, visible injury.", [["data", "City data"]], [], ["ds:202070"]],
+["2024-01-09", "d", "B", "crash", "Cyclist hit at Bosworth & Arlington", "Broadside, visible injury.", [["data", "City data"]], [], ["ds:222423"]],
+["2024-05-15", "d", "B", "crash", "Injury crash at Bosworth & Arlington", "Sideswipe, visible injury.", [["data", "City data"]], [], ["ds:200432"]],
+["2024-05-31", "d", "B", "crash", "Severe injury at the on‑ramp", "Broadside between vehicles.", [["data", "City data"]], [], ["ds:198966"]],
+["2024-08-15", "d", "B", "crash", "One block away: pedestrian killed at Bosworth & Diamond", "A 61‑year‑old woman, 2:49 PM. From the city’s fatality data.", [["data", "City data"]], [], ["fatal"]],
+["2025-05-16", "d", "B", "crash", "Injury crash at the on‑ramp", "Broadside, visible injury.", [["data", "City data"]], [], ["ds:238787", "gpnews"]],
+["2025-10-16", "d", "B", "crash", "Severe injury at Bosworth & Arlington", "Non‑collision crash, a month after repaving stripped the posts and paint.", [["data", "City data"]], [], ["ds:238649"]],
+["2025-11-18", "d", "B", "crash", "Pedestrian hit in the on‑ramp crosswalk", "8:27 AM, school drop‑off hour. Visible injury. The same flimsy posts are about to be reinstalled.", [["data", "City data"]], [], ["ds:239427"]],
+["2026-01-08", "d", "B", "crash", "Pedestrian hit in the Arlington crosswalk", "2:48 PM.", [["data", "City data"]], [], ["ds:240322"]],
+["2026-03-23", "d", "B", "crash", "Cyclist hit at the on‑ramp", "Broadside, visible injury. Two weeks later SFMTA calls the beacon a matter of “more significant resources.”", [["data", "City data"]], [], ["ds:235131"]],
+["2017-09-08", "d", "B", "ask", "Documented advocacy begins: Glen Park Association presses SFMTA, which shares five fixes", "Transportation committee member Scott Stevenson asks SFMTA about Arlington and the on‑ramp. SFMTA’s Kelley McCoy sends five options its consultant Kittelson drew in July: realign Arlington with the ramp, add an offset, a roundabout, a midblock crosswalk, and a realigned Lyell turn. She promises a public open house. The plans were later shelved.", ["B1"], [["2017-concept-2.jpg", "1a: align Arlington and the ramp"], ["2017-concept-3.jpg", "1b: add an offset"], ["2017-concept-4.jpg", "1c: roundabout"], ["2017-concept-5.jpg", "2: midblock crosswalk"], ["2017-concept-6.jpg", "3: realigned Lyell turn"]], ["mccoy2017", "kittelson"]],
+["2022-12-06", "d", "C", "city", "SFMTA Board makes Cayuga a permanent Slow Street", "1.7 miles from Rousseau to Naglee, the city's longest.", [], [], ["pkgC"]],
+["2023-02-22", "d", "B", "ask", "Eske emails Mandelman's office about a near‑miss in the on‑ramp crosswalk", "Aaron Eske to Supervisor Mandelman's office, 9:29 PM: drivers turning onto I‑280 “have even less knowledge or patience for pedestrians who are almost constantly trying to get across.” A driver at full speed nearly hit him, as had happened with his child in a stroller.", [], [], ["feb2023"]],
+["2023-02-24", "d", "B", "city", "SFMTA: file a request; engineers will study it", "Liaison Chadwick Lee says engineers will run a traffic study and share the results.", ["B2"], [], ["feb2023"]],
+["2023-03-17", "d", "C", "city", "Design approved, with nothing physical planned at Tingley", "Posts at Niagara, Lyell, Seneca, Ocean and San Juan; crosswalks at Niagara, Cotter, Lyell and Rousseau; a Geneva diverter; speed cushions.", ["C1"], [], ["pkgC"]],
+["2023-05-29", "d", "C", "city", "Slow Street signs go up", "Neighbors hold a “Slowyuga” opening‑day party.", [["done", "Delivered"]], [], ["party"]],
+["2024-01-07", "d", "C", "ask", "Neighbor: much of the plan is still missing", "No speed cushions along Cayuga, no signs at Tingley, Theresa, Santa Rosa or Badger, and cars speed across without stopping.", [], [], ["jan2024"]],
+["2024-01-11", "d", "C", "city", "SFMTA: signs now, speed cushions this year", "Slow Streets manager Mark Dreger, who adds that curb ramps are Public Works' job, done only during repaving. The signs were already up, and no speed cushions were added.", ["C3"], [], ["jan2024"]],
+["2025-01-01", "r:2024–25", "C", "city", "Evaluation: Slow Street speeds miss the goal", "Traffic volumes meet targets, but speeds stay above the 15 mph program goal. Daylighting is added at cross streets, Tingley included.", ["C4", "C9"], [], ["pkgC"]],
+["2025-01-22", "d", "C", "ask", "Friends of Slowyuga ask SFMTA for crosswalks at Tingley and other cross streets", "Sheila Chung Hagen to SFMTA's Grant Brokl and Casey Hildreth. A Dec 17, 2024 neighbor audit lists planned items still missing (speed cushions, markers, wayfinding). The asks include safety zones, delineators at every intersection, and continental crosswalks at Tingley and five other cross streets: “people are racing through intersections without stopping.”", [], [], ["fos"]],
+["2025-02-01", "m", "B", "ask", "311: repaint the on‑ramp crosswalk", "Case #101001516067, still open a month later. It is one of several 311 repaint requests the family filed; the earlier ones went unresolved. A 61‑year‑old pedestrian had been killed one block away at Bosworth & Diamond in Aug 2024.", [], [], ["311a", "mar2025"]],
+["2025-02-24", "d", "B", "ask", "Neighbor letter to three supervisors names the on‑ramp turn", "Bonnie Nugent tells Supervisors Chen, Fielder and Mandelman that the left turn onto I‑280 by BART, with no signal and a pedestrian crossing, sees repeated crashes.", [], [], ["nugent1"]],
+["2025-03-08", "d", "B", "ask", "Driver comes within a foot of a family with a stroller", "This is the family's third outreach to Mandelman, now also sent to Vision Zero and Walk SF. They add that their 311 repaint requests go unresolved.", [], [], ["mar2025"]],
+["2025-03-11", "d", "B", "city", "Supervisor's aide steps in; SFMTA starts a safety assessment", "Mandelman replies to GrowSF: “There are lots of issues on Bosworth, and we have asked MTA to look at a number of them over the years.” Aide Calvin Ho connects the family to SFMTA liaison Chadwick Lee. GrowSF notes the ramp may be under Caltrans control. Parents report sun glare, flattened posts, tech buses blocking the view, and no crossing guard.", ["B3"], [], ["mar2025", "thread34"]],
+["2025-03-31", "d", "B", "city", "SFMTA: no new measures until an assessment is done", "Lee to GrowSF, which had asked whether interim fixes need a study first. No timeline given.", [["declined", "Declined"]], [], ["thread34"]],
+["2025-04-30", "d", "B", "city", "No money for a signal or roundabout; ramp left out of the safety study", "At a Glen Park Association meeting, SFCTA's freeway‑ramp study turns out to exclude this ramp. The City Traffic Engineer says restriping waits for repaving.", [["declined", "Declined"], "B5"], [["2025-04-gpa-flyer.jpg", "Glen Park Association meeting flyer"]], ["thread34", "flyer"]],
+["2025-05-05", "d", "B", "city", "Crosswalk repainted", "About two months after the 311 report.", ["B4"], [], ["thread34"]],
+["2025-05-13", "d", "B", "ask", "Neighbor asks why nearby ramps are left out of the safety study", "Bonnie Nugent: none of the area's freeway ramps are in SFCTA's Vision Zero Freeway Ramps Study. She has asked Supervisor Chen's office why and gotten no response. Her push for the three supervisors to coordinate along I‑280 is “apparently, not a popular idea.”", [["noreply", "No reply"]], [], ["nugent2", "sfcta"]],
+["2025-05-16", "d", "B", "city", "Flashing beacon “could be feasible”", "SFMTA, via the Glen Park Association newsletter, says it is discussing how to queue funding.", ["B6"], [], ["gpnews"]],
+["2025-07-01", "y", "C", "city", "Supervisor Chen's staff watch Tingley: only a Waymo stops", "Chen aide KC Ho visits Bonnie Nugent's house. In the 30–45 minutes she watches the corner, “the one car that stopped at the stop signs was a Waymo.” Afterward the office stops answering Nugent's emails. Exact date in 2025 unknown.", [["noreply", "No action"]], [], ["nugentDec", "pkgC"]],
+["2025-06-30", "d", "B", "city", "Three fixes promised for after repaving", "Sturdier posts, an extra warning sign, and a beacon review. Lee: “I'll keep everyone apprised.”", ["B7", "B8", "B9"], [], ["thread34"]],
+["2025-09-20", "d", "B", "city", "Repaving strips the posts and paint", "Hoffmeyer texts Mandelman, who replies he'll “look into it on Monday.”", [["setback", "Setback"]], [["2025-09-mandelman-texts.jpg", "Sep 20, 2025 texts with Mandelman (personal number redacted)"]], ["texts"]],
+["2025-09-26", "d", "C", "city", "Cayuga upgrade folded into a stormwater partnership", "SFMTA joins SFPUC's Transform the Storm program for the corridor.", [], [], ["notices"]],
+["2025-12-14", "d", "B", "city", "Same flimsy posts reinstalled; questions go unanswered", "Eske asks whether the posts are different and whether the beacon comes next. He gets an auto‑reply, then nothing for four months.", [["noreply", "No reply"], "B7", "B8"], [], ["thread34"]],
+["2026-03-04", "d", "C", "ask", "Neighbor asks SFMTA for traffic calming at Tingley during the open‑house comment period", "Aaron Hoffmeyer to the Slow Streets team: “Cars run the stop signs at that intersection at high speeds and I do not use the slow street because of intersections like these.” No reply.", [["noreply", "No reply"]], [], ["mar2026"]],
+["2026-03-16", "d", "C", "ask", "More than 200 residents weigh in at the Cayuga open house", "The open house runs Mar 16 – Apr 6 for the Slow Street and Green Infrastructure Project.", [], [], ["notices"]],
+["2026-04-09", "d", "B", "city", "Beacon needs “more significant resources”; issue moved to the Quick‑Build", "Lee, after Hoffmeyer contrasts the delay with SFMTA's fast response at 4th & Channel. Calvin Ho has left the supervisor's office.", [["deferred", "Deferred"], "B9"], [], ["thread34"]],
+["2026-04-15", "d", "B", "city", "Quick‑Build will evaluate a beacon and a crosswalk, but it's “still early”", "Mark Dreger, now Livable Streets team lead. No timing given.", ["B10"], [], ["thread34"]],
+["2026-06-12", "d", "C", "city", "Hearing: 15 mph and raised crosswalks elsewhere, nothing at Tingley", "Raised crosswalks at Oneida and Lyell; daylighting islands and a concrete Geneva diverter to follow.", ["C6"], [], ["notices"]],
+["2026-07-16", "d", "C", "city", "SFMTA promises a first phase “later this year”", "Signs, daylighting, Theresa safety zones, concrete Geneva islands. The 15 mph limit goes to the SFMTA Board on Jul 21.", ["C5"], [], ["notices"]],
+["2026-07-20", "d", "B", "ask", "Neighbors send the Quick‑Build an annotated fix list", "Tech buses block sightlines, left‑turners rush, and posts get flattened. They suggest a concrete island and ask SFMTA to weigh whether a new crosswalk adds risk.", [], [], ["qb"]],
+["2026-07-30", "d", "B", "city", "Roundabout is “outside our quick‑build budget”", "Dreger also cites topography, utilities and space.", [["declined", "Declined"]], [], ["qb"]],
+["2026-10-08", "d", "B", "crash", "Pedestrian hit in the on‑ramp crosswalk", "About 2:50 PM. Ambulance is treating a pedestrian in the crosswalk. The crash does not appear in the city’s injury data. Emails to the Quick‑Build team and the Glen Park Association, and a text to Mandelman, get no reply.", [["nb", "Neighbor report"]], [], ["qb"]],
+["2026-10-19", "d", "C", "crash", "Driver runs the stop and hits cyclist Nile Nash", "About noon; the city's injury data logs it at 11:50 AM as a broadside with visible injury. Hoffmeyer's camera records it. He tells Supervisor Chen's office that officers at the scene blamed the cyclist and said there was no budget for traffic enforcement. Chen aide Fiona Kong says the office asked SFMTA for a traffic safety evaluation.", [["data", "In city data"]], [], ["ds:242585", "chenOct", "nile"]],
+["2026-10-19", "d", "C", "ask", "Same afternoon: neighbors and advocates flood Chen’s office, SFMTA and the press", "Within two hours of the crash, Hoffmeyer sends his footage to Supervisor Chen’s office, the SF Bicycle Coalition, Walk SF and reporters, then pitches the Standard and writes Mayor Lurie. SF Bike’s Claire Amable escalates it to Chen’s office and SFMTA. Sarah Fine, Nile’s friend, forwards her Bosworth bike‑signal thread to Chen’s aides: “What is being done and by when?” Aide Fiona Kong replies that the footage went to SFMTA and the office is waiting on a routine post‑crash safety evaluation.", [["info", "Acknowledged"]], [], ["chenOct", "sfbikeOct", "walksfOct", "fineOct"]],
+["2026-10-19", "d", "B", "ask", "A “last ditch effort”: Hoffmeyer writes Mayor Lurie", "Hours after the Tingley crash, he sends the mayor the 2023–26 email trail on the on‑ramp crosswalk: officials agree it is “horrific,” yet the project “has repeatedly gone dark” after years of canned responses. He notes he walked former Mayor Breed and Mandelman to the site. No reply from the Mayor's office.", [["noreply", "No reply"]], [], ["lurie"]],
+["2026-10-26", "d", "B", "city", "Mayor's chief of staff briefed, then silence", "GrowSF's Steven Bacio forwards both Bosworth threads to Aly Bonde: SFMTA began studying a quick‑build in April, and “this ‘quick build’ is anything but!” She replies at first, then stops.", [["noreply", "No reply"]], [], ["growsf"]],
+["2026-10-28", "d", "B", "city", "Quick‑Build: designs by mid‑November, open house Jan–Feb 2027", "Project manager Alejo Alvarado.", ["B10"], [], ["qb"]],
+["2026-11-09", "d", "C", "city", "SFMTA: “no pattern of collisions”; raised intersection dropped", "Relayed by Supervisor Chen's office. All four stop signs are visible and daylighting is complete. On continental crosswalks, SFMTA will see if they're viable.", [["declined", "Declined"], "C2", "C7"], [], ["sciammas", "nmtia"]],
+["2026-11-20", "m", "B", "city", "SFMTA concept: beacon, plus a crosswalk “pending feasibility review”", "Also a buffered bike lane and an expanded median. No install date.", ["B10"], [["2026-11-sfmta-proposal.jpg", "SFMTA Nov 2026 concept"]], ["concept"]],
+["2026-12-08", "d", "B", "ask", "Gap in the posts at BART flagged; the 311 case was already closed", "311 #202000266089: the posts make the crosswalk look like a right‑turn lane. Closed and transferred to engineering.", [], [], ["qb", "311b"]],
+["2026-12-09", "d", "C", "city", "SFMTA has “not much more to add”; other intersections come first", "Casey Hildreth: the team must first finish Theresa and the Lyell raised crosswalk “before we'll have capacity to consider additional measures.” Proactive traffic calming “isn't yet operational.” A turn restriction for Tingley at Alemany waits for a new signal there in 2028.", [["deferred", "Deferred"], "C5", "C8"], [], ["nmtia"]],
+["2026-12-10", "d", "C", "crash", "Car racing down the Slow Street hits a pole at Danton", "Hoffmeyer sees the car speeding down the Slow Street, then finds it on the sidewalk against a utility pole at Cayuga & Danton. 311 #202000405270. Too recent for the city's injury data.", [["nb", "Neighbor report"]], [["2026-12-10-danton-pole-crash.jpg", "Cayuga & Danton, Dec 10 (plate redacted)"]], ["pole"]],
+["2026-12-17", "d", "B", "city", "Fix for the post gap “likely… back to us”", "Dreger says Operations may review it, though the Quick‑Build team may end up handling it.", [["deferred", "Deferred"]], [], ["qb"]],
+["2026-07-30", "d", "B", "city", "Mandelman's former aide asks to be taken off the thread", "Calvin Ho, who connected the family to SFMTA in Mar 2025: “Again, please remove me from this thread as I am no longer with President Mandelman's office.” He first said he had left in Apr 2026, handing off to aide Grace Huang.", [["info", "Staff turnover"]], [], ["qb", "thread34"]],
+["2026-12-01", "d", "B", "city", "SFMTA briefs the Glen Park Association Transportation Committee", "Alejo Alvarado, Peter Garcia and Mark Dreger present the Quick‑Build plan and project updates. SFMTA plans a February open house for neighborhood feedback and will present again at a Jan 20, 2027 neighborhood meeting.", ["B10"], [], ["gpadec"]],
+["2024-11-01", "r:Days before Nov 5, 2024", "B", "ask", "Site walk with Mayor Breed and Mandelman, days before she loses", "Aaron Hoffmeyer walks the Bosworth crossing with Mayor London Breed and Supervisor Mandelman, who is campaigning for her at Glen Park BART. Mandelman says he'll talk to his legislative aide. Nothing happens; the family's Mar 8, 2025 email to Mandelman calls this its second outreach.", [["noreply", "No action"]], [], ["mar2025", "pkgB"]],
+["2024-11-01", "r:2023–25", "B", "ask", "Repeated 311 requests to repaint the faded crosswalk go unresolved", "The family files “several 311 requests simply asking that the faded crosswalk get painted,” they told Mandelman in Mar 2025. Dates and case numbers for the earlier ones aren't in the email record.", [["noreply", "No action"]], [], ["mar2025"]],
+["2022-09-22", "d", "B", "ask", "Parent asks Mandelman for a bike turn signal at Arlington & Bosworth", "Sarah Fine rides her cargo bike with her kids from Arlington onto Bosworth most school days: “a mad (and honestly very scary) dash.”", [], [], ["fine"]],
+["2022-10-20", "d", "B", "city", "SFMTA finds no requests on file for Arlington & Bosworth; tells her to use 311", "Relayed by Mandelman aide Jackie Prager. Fine points out that SFMTA itself commissioned the 2017 Kittelson study of this exact intersection.", [["declined", "Declined"]], [], ["fine"]],
+["2022-11-15", "d", "B", "city", "Supervisor Safai loops in SFMTA, which promises to follow up", "SFMTA's Joel Ramos will check with the bike planning team. Fine asks for an update on Dec 7, 2022, and the thread then goes quiet for 21 months.", [["noreply", "No reply"]], [], ["fine"]],
+["2024-01-12", "d", "B", "ask", "Caltrans ticket: “nearly been hit again pushing my son in a stroller”", "Hoffmeyer, 9 AM: cars turn onto the ramp “very quickly not expecting people to be crossing,” and “the current cones are broken and ineffective.” He asks for traffic calming or a crossing light.", [], [], ["cal997979"]],
+["2024-01-21", "d", "B", "city", "Caltrans refers the request to its Traffic Operations division; no decision ever arrives", "Ticket #997979 is closed with a promise: “You will be notified by email once a determination has been made.” No determination is in the record.", ["B11"], [], ["cal997979"]],
+["2024-08-29", "d", "B", "ask", "Parent and 25+ Mission Terrace mothers press again on the Arlington–Bosworth crossing", "Sarah Fine to Supervisors Safai and Ronen and SFMTA: “I am scared every single time.” Safai recalls that a roundabout was considered in the Glen Park plan.", [], [], ["fine"]],
+["2024-09-20", "d", "B", "city", "Safai's office: SFMTA is “striving for a late 2025 date to implement”", "Aide Esther Lee says SFMTA is securing funding for design and outreach at Glen Park. Nothing is built in 2025.", ["B12"], [], ["fine"]],
+["2025-07-03", "d", "B", "ask", "Second Caltrans ticket: “a very very unsafe crosswalk”", "Hoffmeyer: “I've reached out to the city about it but they haven't done anything.” On Jul 18, Caltrans again forwards it to Traffic Operations, promising notice. None comes.", [["deferred", "Deferred"]], [], ["cal1105920"]],
+["2025-11-06", "d", "B", "ask", "SF Bicycle Coalition asks SFMTA engineers for a meeting on the Arlington left turn", "Claire Amable: “this intersection has been an issue for years and poses immense danger to the families who ride it.” Fine and parent Alyssa Cheung back her on Nov 17.", [], [], ["fine"]],
+["2026-04-14", "d", "B", "city", "Liaison asks for photos of the posts and says he'll check with Operations", "Chadwick Lee, after Hoffmeyer lists the three unmet June 2025 promises and asks whether the crossing is in the Quick‑Build. No answer on the posts or sign follows.", [["noreply", "No reply"], "B7", "B8"], [], ["thread34"]],
+["2026-10-19", "d", "B", "ask", "Bosworth history sent to Supervisor Chen's office the day of the Tingley crash", "Hoffmeyer sends the 2023–26 email trail. Chen aide Fiona Kong says she'll flag it for Mandelman's office and ask them to follow up directly. Hoffmeyer: “The D8 office refuses to respond.”", [["noreply", "No reply"]], [], ["chenOct"]],
+["2020-07-01", "m", "C", "ask", "Neighbor first asks Supervisor Safai for a Cayuga Slow Street", "Kate Levitt starts emailing the D11 office in July 2020; she had raised Alemany crossings with them in 2019. She follows up many times.", [], [], ["levitt"]],
+["2022-04-01", "m", "C", "ask", "Neighborhood survey on a Cayuga Slow Street", "Levitt circulates a survey through the New Mission Terrace Improvement Association.", [], [], ["levitt"]],
+["2022-06-03", "d", "C", "ask", "76 neighbors sign a letter to Safai and SFMTA asking for the Slow Street", "“We have not received any updates or follow‑up in many months.” District 11 has no Slow Streets and the most children of any district.", [], [], ["levitt"]],
+["2024-09-20", "d", "C", "city", "Safai's office: Cayuga speed cushions wait on the repaving schedule", "Aide Esther Lee: cushions are pending coordination with Public Works repaving; “there should be more Slow Street signage installed as we wait.”", ["C3"], [], ["fine"]],
+["2025-04-02", "d", "C", "ask", "Tingley neighbors to SFMTA: “very few vehicles stop at the stop sign”", "William and Bonnie Nugent, answering an SFMTA call for comments: speed cushions are ineffective, and posted signs still say 25 mph, not 15. Planner Grant Brokl: “We will certainly be referencing your comments.”", [["info", "Acknowledged"]], [], ["nugentBrokl"]],
+["2025-11-16", "d", "C", "ask", "Bonnie Nugent writes Mayor Lurie about the neglected I‑280 border", "Two years of outreach on noise, truck traffic on Tingley, trash and the freeway ramps, “to no avail.” She says all three bordering supervisors ignore the area.", [["noreply", "No reply"]], [], ["nugentLurie"]],
+["2026-02-12", "d", "C", "ask", "Bonnie Nugent follows up with Supervisor Chen's office, again", "To aide Linshao Chin: “Your lack of responses is very frustrating.”", [["noreply", "No reply"]], [], ["nugentLurie"]],
+["2026-10-20", "d", "C", "ask", "Crash footage sent to SFMTA Slow Streets with the unanswered March email", "Hoffmeyer copies SF Bike Coalition and Walk SF. No reply. On Oct 26 he writes Friends of Slowyuga: “literally nobody has ever responded.”", [["noreply", "No reply"]], [], ["mar2026"]],
+["2026-11-22", "d", "C", "ask", "Neighbor's camera data: over 70% of drivers don't stop at Tingley", "Hoffmeyer runs his home‑camera clips through a vehicle‑tracking script that logs whether each car pauses at the sign. He calls it “a home setup, not a validated traffic survey.”", [], [], ["camthread"]],
+["2026-11-23", "d", "C", "ask", "The cyclist who was hit asks why there aren't even crosswalks", "Nile Nash: “I do not understand why some basic safety measures haven't been implemented at every single intersection.”", [], [], ["camthread"]],
+["2026-12-07", "d", "C", "ask", "Friends of Slowyuga send neighbors' notes and four asks to SFMTA and Chen's office", "Paul Hagen to Casey Hildreth and Chen aide Charlie Sciammas: a timeline for crosswalks, raised crosswalks and posts at Tingley, before‑and‑after monitoring using the camera data, and similar fixes on Theresa.", [], [], ["nmtia"]],
+["2026-12-15", "d", "C", "city", "SFMTA ties bigger Tingley changes to a 2028 signal and promises an update by end of winter", "Hildreth: a partial one‑way for Tingley is “not out of the question.” The team is “still preoccupied with installing what we've already promised.” He commits to more field observations and an update “before the end of winter.”", [["deferred", "Deferred"], "C10"], [], ["nmtia"]],
+["2026-12-15", "d", "C", "ask", "Neighbor asks why the raised intersection was dropped and offers a petition", "Hoffmeyer cites the 70% figure and a Brooklyn raised intersection that lifted stop compliance from 64% to 89%: “What would SFMTA need from us, and in what format?” No reply.", [["noreply", "No reply"]], [], ["nmtia"]],
+["2026-12-16", "r:Dec 16–17, 2026", "C", "ask", "Neighbors come forward with daily near‑misses", "Amara Larpthaveesarp bikes both intersections with her 6‑year‑old. Rocio Cantarero Sierra experiences near misses on the way to take her 11‑year‑old to the 44 bus. David Hooper of NMTIA and others volunteer to speak.", [], [], ["neighbors"]],
+];
+const DRIVE="https://drive.google.com/drive/folders/1Xx9slH65EneaD07d7UtiUFRpCC0Ncst6";
+const D={"B": [["kittelson", "Glen Park Phase 2 Preliminary Engineering, Alternative Concepts (Kittelson for SFMTA, Jul 17, 2017, 6 pp)", "PDF. Five concept drawings shown above", "https://drive.google.com/file/d/1GocYMgk7wBfsWPYCMVTz765chQ8lmdbp/view"], ["mccoy2017", "SFMTA's Kelley McCoy to Glen Park Association transportation committee (Scott Stevenson), Sep 8, 2017: Phase 2 information and the 2017 concepts", "Email; forwarded by Hilary Schiraldi to the committee, Nov 11, 2026", "https://drive.google.com/file/d/107OSwaiMb4HD0tadx7ce-B8N7J74PaMC/view"], ["feb2023", "Aaron Eske to Supervisor Mandelman's office, Feb 22, 2023, and replies from aide Jackie Prager and SFMTA's Chadwick Lee, Feb 24, 2023", "Email (also exported as 2023-Feb.pdf)", "https://drive.google.com/file/d/1YWidRWZPx5CYWVk1ivq32w4A8clrvr3a/view"], ["nugent1", "Bonnie Nugent to Supervisors Chen, Fielder and Mandelman, “280 Freeway Neighborhood Conditions,” Feb 24, 2025", "PDF", "https://drive.google.com/file/d/1rpTKcCvApfM_EdmuQFMaCl3Md5W6qJA_/view"], ["mar2025", "Near‑miss email to Mandelman, Vision Zero SF and Walk SF, Mar 8, 2025 (recounting the Feb 2023 email, the in‑person talk at BART and unresolved 311 requests), with GrowSF's and Mandelman's Mar 10–11 replies", "Email (also exported as 2025-Mar.pdf)", "https://drive.google.com/file/d/1BSxavTO6WJvi49OGoz7C9QDs4PbVK07X/view"], ["thread34", "“Concerns Re: Bosworth / 280 Onramp” thread with SFMTA and Mandelman's office, Mar 2025 – Apr 2026 (34 emails, incl. the Jun 30, 2025 commitments)", "Email (also exported as 2026-Apr.pdf)", "https://drive.google.com/file/d/1I4Ag4OxudBAM-dkUwKWlC1t-vHqmmokg/view"], ["flyer", "Glen Park Association spring meeting flyer, Apr 30, 2025 (SFCTA, City Traffic Engineer, SFPD)", "Image above", "https://drive.google.com/file/d/1cQh0_UNPhSnggtDp6OIKWussMEezW4lE/view"], ["nugent2", "Bonnie Nugent to Aaron Hoffmeyer, May 13, 2025: “If you look at the ramps being studied for safety, you'll note that none of our ramps are included. I've asked Supervisor Chen's office why that is and to date have received no response.”", "Email", "https://drive.google.com/file/d/10A1M_-wNlTwrsVnKGzqMYNO1YqZJP5om/view"], ["sfcta", "SFCTA Vision Zero Freeway Ramps Study: the list of ramps studied", "Public web page", "https://www.sfcta.org/projects/vision-zero-freeway-ramps-study"], ["gpnews", "“SFMTA Progress in GP,” Glen Park Association update, May 2025: flashing beacon “could be feasible,” funding being queued", "Email", "https://drive.google.com/file/d/1NR_nX4qNjTigVCFynIoo5Gu-4fIAeWRy/view"], ["texts", "Texts with Supervisor Mandelman, Sep 20, 2025", "Screenshot above", "https://drive.google.com/file/d/10FBmckHmq_oidnLqlyRF9hLxZu7UnZiL/view"], ["qb", "“Feedback on proposed Bosworth–Arlington intersection improvements” thread with the Quick‑Build team, Jul – Dec 2026 (18 emails, incl. the Oct 9, 2026 crash report and Calvin Ho's Jul 30 request)", "Email (also exported as 2026-July.pdf)", "https://drive.google.com/file/d/1WzwnxUo3itHql23TM91PW6KJbFAq4T9S/view"], ["gpadec", "SFMTA meeting with the Glen Park Association Transportation Committee, Dec 1, 2026 (Teams invite), and the Dec 2 follow‑up planning the Jan 20, 2027 presentation", "Email", "https://drive.google.com/file/d/1b0XkxbRp2K4vp_n1ryEq0YseCOBVsw0R/view"], ["concept", "SFMTA Bosworth/Arlington Quick‑Build concept, Nov 2026", "Image above; full deck with the Glen Park Association", "https://drive.google.com/file/d/18n2es924VF68bXHaCq4blTnV-b6NMQ3t/view"], ["311a", "311 case #101001516067: on‑ramp crosswalk “needs repaired and repainted,” ~Feb 2025", "Screenshot above", "https://drive.google.com/file/d/1jRdPNHGlVw7crB1tX_ufFaTpTu3Fb-bm/view"], ["311b", "311 case #202000266089: posts read as a right‑turn lane; closed and transferred", "Screenshot above", "https://drive.google.com/file/d/1jWmYsxlLxXkkYFpYdcf0-0DZMD9epzaW/view"], ["pkgB", "SF Standard evidence package, Dec 17, 2026 (GrowSF briefing of Mayor Lurie's chief of staff)", "PDF compiled by Aaron Hoffmeyer", "https://docs.google.com/document/d/1hDmxfoAqxTd7mKubLliuIokf2OrezFeMATqtB3mYt7U/edit"], ["fatal", "City fatality data: pedestrian killed at Bosworth & Diamond, Aug 15, 2024", "DataSF record", "https://data.sf.gov/resource/dau3-4s8f.json?unique_id=20241060"], ["dsall", "City injury‑crash data (police crash reports), 2005 – Oct 31, 2026", "DataSF dataset", "https://data.sfgov.org/d/ubvf-ztfx"], ["fine", "“Bike turn signal on Bosworth?” thread: Sarah Fine, Mandelman and Safai offices, SFMTA, SF Bike Coalition, Sep 2022 – Nov 2025", "Email, exported as 2022-Sept.pdf", "https://drive.google.com/file/d/1so6IFV-z4sOxJZkUbVSlbzYFj8I7HK9I/view"], ["cal997979", "Caltrans Customer Service Request #997979, Bosworth at the 280 on‑ramp, Jan 12–21, 2024", "Email, Aaron Hoffmeyer's inbox", "https://drive.google.com/file/d/1jbV85fLg7PQA9PHqHF9Rjy4vR0n2twhw/view"], ["cal1105920", "Caltrans Customer Service Request #1105920, crosswalk over the 280 on‑ramp, Jul 3–18, 2025", "Email, Aaron Hoffmeyer's inbox", "https://drive.google.com/file/d/1v-htiko2r8kyYr7a1vRw8LU-_4i8ZmVD/view"], ["growsf", "GrowSF (Steven Bacio) to Mayor Lurie's chief of staff Aly Bonde, Oct 26, 2026", "Email, Aaron Hoffmeyer's inbox", "https://drive.google.com/file/d/1I4Ag4OxudBAM-dkUwKWlC1t-vHqmmokg/view"], ["chenOct", "“cayuga slow street incident” thread with Supervisor Chen aides Jackie Prager and Fiona Kong, Oct 19, 2026", "Email, Aaron Hoffmeyer's inbox", "https://drive.google.com/file/d/1ytLSjimeeA5ZPth0N8DjwNRqhqIjjLrF/view"], ["lurie", "Aaron Hoffmeyer to Mayor Daniel Lurie, Oct 19, 2026: “a last ditch effort,” with the Bosworth email trail attached", "Email, in the “Slowyuga / Mission Terrace pedestrian safety” thread", "https://drive.google.com/file/d/1B4PIiUOOz1s1yko2SjcVS7CwEQTfdZTn/view"]], "C": [["pkgC", "SF Standard evidence package, Dec 17, 2026: Cayuga Slow Street history, 2023 design, evaluation, and the Chen staff visit", "PDF compiled by Aaron Hoffmeyer", "https://docs.google.com/document/d/1hDmxfoAqxTd7mKubLliuIokf2OrezFeMATqtB3mYt7U/edit"], ["party", "“Slowyuga is here!” opening‑day party announcement, May 2023", "Neighbor message, forwarded by email", "https://drive.google.com/file/d/12d4ybnJOV1uZEG44xe4DIxbjfxdUhsSA/view"], ["jan2024", "Aaron Eske to SFMTA Slow Streets and Mark Dreger's reply, Jan 7–11, 2024", "Email", "https://drive.google.com/file/d/1lgUw8DY2HsA6ZPUktFiRbYJgS4y3Jl4q/view"], ["fos", "Friends of Slowyuga (Sheila Chung Hagen) to SFMTA, Jan 22, 2025, with the Dec 17, 2024 audit of missing treatments", "Email, forwarded by Paul Hagen Dec 16, 2026", "https://drive.google.com/file/d/1Jg3cly3Fuouc0Rp7PDBEluml6aNjkLUB/view"], ["notices", "SFMTA Cayuga Slow Street notices: Fall 2025 update; Mar 2026 open house; Jun 12, 2026 hearing; Jul 21, 2026 Board hearing", "Email bulletins", "https://drive.google.com/file/d/1v6YgRIsZNdBv87AaOw9nLrVoJaA5V3sG/view"], ["sciammas", "Supervisor Chen's office (Charlie Sciammas) relaying SFMTA's “no pattern of collisions” finding, Nov 2026", "Quoted in the evidence package", "https://drive.google.com/file/d/1-cck37F3loiSgz2ilZLchA0esEOh_aFA/view"], ["hildreth", "Casey Hildreth (SFMTA) reply to Paul Hagen and neighbors, Dec 9, 2026", "Email (in the NMTIA thread)", "https://drive.google.com/file/d/1-cck37F3loiSgz2ilZLchA0esEOh_aFA/view"], ["nile", "Oct 19 crash video (Google Drive)", "Shared Drive folder (footage.zip); not yet added to this page", "https://drive.google.com/file/d/1z4TzolHEsq6i6uWrvDUN1KXI0I0fan2v/view"], ["pole", "Cayuga & Danton pole crash photo, Dec 10, 2026 (311 #202000405270)", "Photo above (plate redacted)", "https://drive.google.com/file/d/1ZJsfM_cwaoSmi0Ou0GWReMmi6R71fLvB/view"], ["camera", "Home‑camera video of drivers running the Tingley stop, Dec 15, 2026, plus Aaron Hoffmeyer's longer archive", "Video at the top of this page; archive in the shared Drive folder", "https://drive.google.com/file/d/1XJTqNb6kloUh503Yv0yA3r-qKhwRNyZU/view"], ["dsall", "City injury‑crash data (police crash reports), 2005 – Oct 31, 2026", "DataSF dataset", "https://data.sfgov.org/d/ubvf-ztfx"], ["levitt", "Kate Levitt to Aaron Hoffmeyer, Dec 17, 2026 (Slow Street advocacy since 2020), and her Jun 3, 2022 letter to Supervisor Safai and SFMTA with 76 signatures and survey comments", "Email with PDF", "https://drive.google.com/file/d/1PydDHr-6OkdmuP-kd-XdxAR89XyhFJFr/view"], ["nugentBrokl", "William and Bonnie Nugent to SFMTA planner Grant Brokl, and his reply, Apr 2, 2025", "Email, forwarded Dec 17, 2026", "https://drive.google.com/file/d/1G0miNXoMe3dbQr5fj-dOLqEoMuMGcSdJ/view"], ["nugentLurie", "Bonnie Nugent to Mayor Lurie, Nov 16, 2025, and follow‑up to Chen aide Linshao Chin, Feb 12, 2026", "Email, forwarded Dec 17, 2026", "https://drive.google.com/file/d/1uwTgSJAyHBN_4amjog5H4lEHhDYasIgt/view"], ["nugentDec", "Bonnie Nugent to Aaron Hoffmeyer, Dec 17, 2026: the KC Ho visit and the Waymo", "Email", "https://drive.google.com/file/d/1KIcLtataERfpMr18BglkUaOZoXhczIuX/view"], ["mar2026", "Aaron Hoffmeyer to SFMTA Slow Streets, Mar 4, 2026, resent with crash footage Oct 20, 2026", "Email (also exported as 2026-Mar-SlowStreets.pdf)", "https://drive.google.com/file/d/12llg-EPThQSOHNy_kJPv7kSYCaRhbqXj/view"], ["camthread", "“Cayuga Avenue” thread: Hoffmeyer's camera method and the 70% finding (Nov 22), and Nile Nash's message (Nov 23, 2026)", "Email, Aaron Hoffmeyer's inbox", "https://drive.google.com/file/d/12llg-EPThQSOHNy_kJPv7kSYCaRhbqXj/view"], ["chenOct", "Hoffmeyer's crash report to Supervisor Chen's office and aide replies, Oct 19, 2026", "Email, Aaron Hoffmeyer's inbox", "https://drive.google.com/file/d/1ytLSjimeeA5ZPth0N8DjwNRqhqIjjLrF/view"], ["nmtia", "“NMTIA and recent Cayuga Ave bike-car collision” thread: Paul Hagen, Casey Hildreth, Joel Ramos, Charlie Sciammas, William Nugent, Aaron Hoffmeyer, Dec 7–15, 2026", "Email, Aaron Hoffmeyer's inbox", "https://drive.google.com/file/d/1-cck37F3loiSgz2ilZLchA0esEOh_aFA/view"], ["neighbors", "Neighbor emails to Aaron Hoffmeyer, Dec 16–17, 2026: Amara Larpthaveesarp, Rocio Cantarero Sierra, Kim Hayashi, David Hooper (NMTIA), Paul Hagen, Kate Levitt", "Email", "https://drive.google.com/drive/folders/1YpwIpTcgvv_qS1d4W4fy5rVUJCdL71RC"], ["fine", "Supervisor Safai's office on Cayuga speed cushions and signage, Sep 20, 2024 (in the “Bike turn signal on Bosworth?” thread)", "Email, exported as 2022-Sept.pdf", "https://drive.google.com/file/d/1so6IFV-z4sOxJZkUbVSlbzYFj8I7HK9I/view"], ["sfbikeOct", "SF Bicycle Coalition (Claire Amable, Krissa Cavouras) and Hoffmeyer, Oct 19–20, 2026: footage shared; crash escalated to Chen’s office and SFMTA", "Email", "https://drive.google.com/file/d/1ELfjZhUf6qILbRKpryaJZRqcTTj2q47w/view"], ["walksfOct", "Hoffmeyer to Walk SF and media, Oct 19, 2026, with Walk SF’s reply", "Email", "https://drive.google.com/file/d/1DgI4eaxQdx1v7Dz2AiaMYCwnyoFJrqCa/view"], ["fineOct", "Sarah Fine to Chen aides Jackie Prager and Fiona Kong, Oct 19, 2026: “What is being done and by when?”", "Email, in the “Bike turn signal on Bosworth?” thread", "https://drive.google.com/file/d/1so6IFV-z4sOxJZkUbVSlbzYFj8I7HK9I/view"]]};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const M=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const fd=(d,p)=>{const[y,m,dd]=d.split("-").map(Number);if(p.startsWith("r:"))return p.slice(2);if(p==="y")return String(y);if(p==="m")return M[m-1]+" "+y;return M[m-1]+" "+dd+", "+y};
+const chip=c=>{if(typeof c==="string"){const p=pmap[c];return `<span class="chip c-${p[4]}" title="${esc(p[2])}">${c} · ${PS[p[4]].toLowerCase()}</span>`}return `<span class="chip c-${c[0]}">${esc(c[1])}</span>`};
+T.sort((a,b)=>a[0]<b[0]?-1:a[0]>b[0]?1:0);
+const yk=d=>+d.slice(0,4)<2017?"Before 2017":d.slice(0,4);const cnt={};T.forEach(e=>{const y=yk(e[0]);cnt[y]=(cnt[y]||0)+1});
+let html="",yr="";
+for(const e of T){const y=yk(e[0]);
+ if(y!==yr){
+  html+=`<div class="yr" data-y="${y}"><b>${y}</b></div>`;yr=y;}
+ const kind=e[3],site=e[2];
+ const chips=[];if(kind==="ask")chips.push(`<span class="chip c-ask">Neighbor ask</span>`);if(kind==="crash")chips.push(`<span class="chip c-nb">Crash</span>`);
+ (e[6]||[]).forEach(c=>chips.push(chip(c)));
+ const dmap=Object.fromEntries(D[site==="C"?"C":"B"].map(d=>[d[0],d]));
+ const refs=(e[8]||[]).map(r=>{if(r.startsWith("ds:"))return `<a href="https://data.sf.gov/resource/ubvf-ztfx.json?unique_id=${r.slice(3)}" target="_blank" rel="noopener">City crash record #${r.slice(3)}</a>`;const d=dmap[r];if(!d)return "";const t=d[1].length>58?d[1].slice(0,56).replace(/[\s,(:]+\S*$/,"")+"…":d[1];return `<a href="${d[3]||DRIVE}" target="_blank" rel="noopener">${esc(t)}</a>`}).filter(Boolean);
+ const evl=refs.length?`<p class="ev">Evidence: ${refs.join(" · ")}</p>`:"";
+ const media=(e[7]||[]).length?`<p class="ev">${e[7].length>1?e[7].length+" images":"Image"} in evidence ↓ ${e[7].map(m=>`<a href="#m-${m[0].replace(/\W/g,"")}">${esc(m[1])}</a>`).join(" · ")}</p>`:"";
+ const isP=(e[6]||[]).some(c=>typeof c==="string");
+ html+=`<div class="row ${site}" data-site="${site}" data-k="${kind}" data-p="${isP?1:0}"><time>${fd(e[0],e[1])}</time><div class="card ${kind}">${site==="X"?"":`<div class="site">${site==="B"?"Bosworth & I‑280":"Cayuga & Tingley"}</div>`}<div class="chips">${chips.join("")}</div><h4>${esc(e[4])}</h4><p>${esc(e[5])}</p>${evl}${media}</div></div>`;
+}
+const tl=document.getElementById("tl");tl.innerHTML=html;
+
+const cy=document.querySelector("#curY b");
+const onS=()=>{const lim=innerWidth>760?260:120;let cur="";for(const y of tl.querySelectorAll(".yr")){if(y.getBoundingClientRect().top<lim)cur=y.dataset.y}const r=tl.getBoundingClientRect();cy.textContent=cur;cy.style.opacity=(cur&&r.top<140&&r.bottom>200)?1:0};
+addEventListener("scroll",onS,{passive:true});onS();
+const col={kept:"var(--done)",part:"var(--paint)",broken:"var(--stop)",pending:"#9aa0a6"};
+const score=(s,id,fid)=>{const ps=P.filter(p=>p[1]===s);const n=k=>ps.filter(p=>p[4]===k).length;
+ document.getElementById(fid).textContent=n("kept")+" of "+ps.length;
+ document.getElementById(id).innerHTML=`<p style="margin:0">${["kept","part","broken","pending"].map(k=>`<span class="chip c-${k}">${n(k)} ${PS[k].toLowerCase()}</span>`).join(" ")}</p><div class="bar" role="img" aria-label="${ps.length} promises">${["kept","part","broken","pending"].map(k=>`<i style="width:${n(k)/ps.length*100}%;background:${col[k]}"></i>`).join("")}</div><ul class="pl">${ps.map(p=>`<li style="--sc:${col[p[4]]}"><div class="top"><span class="id">${p[0]}</span><span class="chip c-${p[4]}">${PS[p[4]]}</span></div><b>${esc(p[2])}</b><span class="who">${esc(p[3])}</span><span class="out">${esc(p[5])}</span></li>`).join("")}</ul>`};
+score("C","sC","fC");score("B","sB","fB");
+
+const A={C:[
+["declined","Raised intersection or other physical fix at Tingley","Neighbors, early design and after the Oct 2026 crash","“No pattern of collisions”; not expected to improve stop compliance"],
+["declined","Posts at Tingley like those at other intersections","Nile Nash and neighbors, Nov 2026","No reason given"],
+["deferred","Continental crosswalks at Tingley and other cross streets","Friends of Slowyuga, Jan 2025","Feasibility review, waiting on colleagues"],
+["deferred","More measures after the Oct 19 crash","Paul Hagen and neighbors, Nov–Dec 2026","Theresa and Lyell come first; no capacity"],
+["deferred","Traffic calming at Tingley","Neighbors, 2025–26","Proactive program not running until 2027"],
+["deferred","A turn restriction or partial one‑way for Tingley","William Nugent, Dec 2026","Waits for the 2028 Alemany & Cotter signal"],
+["noreply","Home‑camera stop‑sign data, and which format SFMTA wants","Aaron Hoffmeyer, 2026",""],
+["noreply","Traffic calming at Tingley, then crash footage","Hoffmeyer to SFMTA Slow Streets, Mar 4 and Oct 20, 2026",""],
+["noreply","Why the raised intersection was dropped, and what format a petition needs","Hoffmeyer to Hildreth, Dec 15, 2026",""],
+["noreply","Any response from Supervisor Chen's office","Bonnie Nugent, 2025 – Feb 12, 2026","Office stopped replying after the staff visit"],
+["noreply","Help for the neglected I‑280 border area","Bonnie Nugent to Mayor Lurie, Nov 16, 2025",""],
+["noreply","A Cayuga Slow Street at all","Kate Levitt to Supervisor Safai, Jul 2020 – Jun 2022","“No updates or follow‑up in many months”; approved Dec 2022"],
+["noreply","Action after Chen's staff saw only a Waymo stop","Bonnie Nugent, 2025","The office grew less responsive"]
+],B:[
+["declined","Traffic signal or roundabout","Glen Park Association, Apr 2025; Nik Kaestner, Jul 2026","No money; “outside our quick‑build budget”"],
+["declined","Interim fixes without waiting for a study","GrowSF, Mar 2025","Any new measure needs an engineering assessment first"],
+["declined","Action at Arlington & Bosworth","Sarah Fine via Mandelman's office, Oct 2022","“Didn't find anything” on file; file a 311 request"],
+["declined","Add this ramp to SFCTA's federally funded ramp‑safety study","Glen Park Association, Nugent, 2025","Not on the list; Chen's office never said why"],
+["deferred","Flashing beacon","Neighbors since Mar 2025","“More significant resources and coordination”; now in the Quick‑Build"],
+["deferred","Concrete island instead of flimsy posts; moving the tech‑bus stop","Hoffmeyer, Jul 2026","“Noted”; will explore alternatives"],
+["deferred","Close the gap in the posts at BART","Kaestner and Hoffmeyer (311), Dec 2026","311 closed; may “come back to” the Quick‑Build"],
+["noreply","Crossing guard at the ramp, two blocks from Glen Park Elementary","Hoffmeyer, Mar 2025",""],
+["noreply","Traffic calming or a crossing light at the ramp","Hoffmeyer to Caltrans, Jan 12, 2024 and Jul 3, 2025","Referred to Caltrans Traffic Operations twice; no decision sent"],
+["noreply","Bike turn signal at Arlington & Bosworth","Sarah Fine, Sep 2022; SF Bike Coalition, Sep 2024 and Nov 2025","SFMTA said it had no requests on file; the late‑2025 target passed"],
+["noreply","Mandelman's office follow‑up after the Tingley crash","Requested by Chen aide Fiona Kong, Oct 19, 2026",""],
+["noreply","Status of the June 2025 promises","Eske, Dec 14, 2025","Auto‑reply, then four months of silence"],
+["noreply","Action after the Oct 8, 2026 pedestrian crash","Hoffmeyer to the Quick‑Build team, Glen Park Association, Mandelman",""],
+["noreply","Mayor Lurie to cut through the delays","Hoffmeyer to Mayor Lurie, Oct 19, 2026",""],
+["noreply","Mayor's office follow‑through","GrowSF to Mayor Lurie's chief of staff, late Oct 2026","Initial reply, then silence"]
+]};
+const GL={declined:"Declined, with the reason given",deferred:"Deferred to later or another project",noreply:"No reply or no action"};
+for(const s of ["C","B"])document.getElementById("a"+s).innerHTML=["declined","deferred","noreply"].map(k=>{const r=A[s].filter(a=>a[0]===k);return `<div><h4><span class="chip c-${k}">${r.length}</span>${GL[k]}</h4><ul>${r.map(a=>`<li><b>${esc(a[1])}</b><span class="mute">${esc(a[2])}</span>${a[3]?`<span class="why">→ ${esc(a[3])}</span>`:""}</li>`).join("")}</ul></div>`}).join("");
+
+const tall=["2025-02-311-crosswalk.jpg","2025-04-gpa-flyer.jpg","2025-09-mandelman-texts.jpg","2026-11-311-delineators.jpg"];
+for(const s2 of ["B","C"]){const items=T.filter(e=>e[2]===s2&&e[7]).flatMap(e=>e[7].map(m=>[m[0],m[1],fd(e[0],e[1])]));
+ let g=items.map(m=>`<figure id="m-${m[0].replace(/\W/g,"")}"><a href="media/${m[0]}" class="lb"><img src="media/${m[0]}" alt="${esc(m[1])}" loading="lazy" class="${tall.includes(m[0])?"tall":""}"></a><figcaption><b>${esc(m[1])}</b><span>${esc(m[2])}</span></figcaption></figure>`).join("");
+ if(s2==="C")g=`<figure><a class="vid" href="https://drive.google.com/file/d/1z4TzolHEsq6i6uWrvDUN1KXI0I0fan2v/view" target="_blank" rel="noopener"><i>▶</i>Cyclist Nile Nash hit</a><figcaption><b>Crash video: a driver runs the Tingley stop</b><span>Oct 19, 2026 · opens in Google Drive</span></figcaption></figure><figure><a href="#hero"><img src="media/2026-12-15-poster.jpg" alt="Still from the Dec 15 Tingley video" loading="lazy"></a><figcaption><b>Drivers speed through the stop at 0:08 and 0:43</b><span>Dec 15, 2026 · plays at the top of the page</span></figcaption></figure><figure><a class="vid alt" href="https://drive.google.com/file/d/15XbIx4ZteWiP-2gsj7dRCvRzaAZ5aH5Y/view" target="_blank" rel="noopener"><i>▶</i>More reckless driving</a><figcaption><b>More reckless driving at Tingley</b><span>Home camera · opens in Google Drive</span></figcaption></figure>`+g;
+ if(s2==="B")g=`<figure><a href="media/2026-12-bosworth-bike-view.jpg" class="lb"><img src="media/2026-12-bosworth-bike-view.jpg" alt="Looking across Bosworth from the bike box at Arlington toward the I-280 on-ramp" loading="lazy"></a><figcaption><b>The view from a bike at Bosworth &amp; Arlington, looking toward the I‑280 on‑ramp</b><span>Dec 2026</span></figcaption></figure>`+g;
+ document.getElementById("g"+s2).innerHTML=g;}
+
+}
+</script>
+<div id="lbx" hidden role="dialog" aria-modal="true" aria-label="Photo viewer"><button id="lbc" aria-label="Close">✕</button><figure><img id="lbi" alt=""><figcaption id="lbt"></figcaption></figure></div>
+<style>
+#lbx{position:fixed;inset:0;z-index:50;background:rgba(15,17,20,.92);display:flex;align-items:center;justify-content:center;padding:24px}
+#lbx[hidden]{display:none}
+#lbx figure{margin:0;max-width:min(1100px,100%);max-height:100%;display:flex;flex-direction:column;align-items:center}
+#lbx img{max-width:100%;max-height:calc(100vh - 120px);object-fit:contain;border-radius:6px;background:#000}
+#lbx figcaption{color:#e8eaed;font-size:15px;margin-top:10px;text-align:center;max-width:70ch}
+#lbc{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#111;font-size:20px;cursor:pointer}
+</style>
+<script>
+(()=>{const x=document.getElementById("lbx"),i=document.getElementById("lbi"),t=document.getElementById("lbt");let last=null;
+const close=()=>{x.hidden=true;i.removeAttribute("src");last&&last.focus()};
+document.addEventListener("click",e=>{const a=e.target.closest("a.lb");if(!a)return;e.preventDefault();last=a;const img=a.querySelector("img");
+ const cap=a.closest("figure")?.querySelector("figcaption");const capText=cap?[...cap.children].length?[...cap.children].map(c=>c.textContent).join(" · "):cap.textContent:"";i.src=a.getAttribute("href");i.alt=img?img.alt:"";t.textContent=capText;x.hidden=false;document.getElementById("lbc").focus()});
+x.addEventListener("click",e=>{if(e.target===x||e.target.id==="lbc")close()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!x.hidden)close()});})();
+</script>
+</body>
+</html>
